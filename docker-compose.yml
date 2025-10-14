@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  ${APPS_ENVIRONMENT}:
+    image: devopspcs/faq-web:latest
+    container_name: ${APPS_ENVIRONMENT}
+    ports:
+      - ${PORT_SERVER}:${PORT_DOCKER}
+    environment:
+      - APP_URL=${APP_URL}
+      - KEY_TOKEN=${KEY_TOKEN}
+      - REQUEST_TICKET_URL_PATH=${REQUEST_TICKET_URL_PATH}
+      - INTENT_REQ_KERTAS_EDC_TRUE_S=${INTENT_REQ_KERTAS_EDC_TRUE_S}
+      - ISS_PAYLOAD_URL_PATH=${ISS_PAYLOAD_URL_PATH}
+      - PATH_URL_V1=${PATH_URL_V1}
+      - PATH_URL_V2=${PATH_URL_V2}
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "1"
